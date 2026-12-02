@@ -9,8 +9,8 @@ adr teaching map: the example is not the teaching — these are the up-links fro
 # Career exploration data and scoring
 
 - **Date**: 2026-12-02
-- **Iteration**: 1
-- **Status**: Draft
+- **Iteration**: 2
+- **Status**: Implemented
 - **Deciders**: Jana Mourad (human), Waypoint (Claude Opus 5.5)
 
 **TL;DR**: Career paths are ranked by a user-weighted score over normalized median salary, projected 10-year growth, and a 1–5 stability rating, from a small bundled seed dataset (approximate, US-BLS-derived) that the user can edit and extend.
@@ -44,7 +44,7 @@ adr teaching map: the example is not the teaching — these are the up-links fro
 ## Questions
 
 ### QST-CAREER-DATA: Where should career salary/growth/stability data come from?
-- Status: unanswered
+- Status: answered — adopted unevaluated on delegation, 2026-12-02
 - Why asking: The Careers page ranks paths by salary, stability, and growth. The ranking is only as good as its data, and a static site can't fetch live government data without a server.
 - Need: pick a letter (or override — any shape answers)
 
@@ -57,14 +57,14 @@ Options:
 
 **A — Bundled seed + user edits.** *Rationale*: ADR-0001 rules out a backend, which removes C; A gives a useful page immediately while every number stays inspectable and overridable. The seed figures come from my training knowledge of the BLS Occupational Outlook Handbook (circa the 2024–34 projections), not a live pull — so they are labeled "approximate — verify" in the UI. *Confidence*: 0.65 — because the salary/growth figures may be off by several percent or out of date, and the stability ratings are my judgment, not data. *If wrong*: if you check a few rows against bls.gov and find them materially off, or if you'd rather not trust a model's stability ratings, flip to **B** (keep the scoring, drop the seed).
 
-**ANS:** (by Jana Mourad)
-[Fill this in]   <!-- literal placeholder — parser-significant, do not paraphrase -->
+**ANS:** (by Jana Mourad, 2026-12-02)
+Adopted, unevaluated: A — Bundled seed + user edits (approximate figures, labeled in-app, every row editable). Delegated to the recommendation under the criteria simplicity, privacy, usability, minimal manual work. Reopen if a spot-check against bls.gov/ooh finds figures materially off.
 
 ---
 
 ## Decision
 
-### Chosen (provisional): A — seed dataset + user edits, weighted ranking
+### Chosen: A — seed dataset + user edits, weighted ranking
 
 - Each metric is min–max normalized across the visible paths to 0–1 (stability: (r−1)/4).
 - Score = 100 × Σ wᵢ·normᵢ / Σ wᵢ with sliders for salary/stability/growth (default equal weights).
@@ -83,7 +83,7 @@ Options:
 
 - [x] `src/lib/careers.ts` seed data + scoring + tests - Owner: Waypoint
 - [x] Careers view with weight sliders and add/edit path form - Owner: Waypoint
-- [ ] Ratify QST-CAREER-DATA - Owner: Jana Mourad
+- [x] Ratify QST-CAREER-DATA - Owner: Jana Mourad (adopted 2026-12-02)
 
 ---
 
@@ -94,6 +94,12 @@ Options:
 - Contributors: Waypoint (Claude Opus 5.5)
 - Changes: data source + scoring defined
 - Outcome: Draft
+
+### Iteration 2 (2026-12-02)
+- Trigger: Jana Mourad delegated all open questions to the recommended defaults ("prioritize simplicity, privacy, usability, and minimal manual work")
+- Contributors: Jana Mourad (decision to adopt), Waypoint (Claude Opus 5.5 — re-checked the pick, transcribed)
+- Changes: QST-CAREER-DATA = A, recorded as "adopted, unevaluated". A beats B on minimal manual work (useful on day one) and C on privacy/cost (no proxy, no key). The "spot-check the seed figures" follow-up stays open on purpose — adoption did not verify the numbers.
+- Outcome: Draft → Implemented
 
 ---
 

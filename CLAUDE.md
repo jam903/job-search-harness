@@ -249,10 +249,10 @@ If the script was successfully used, append as comments how, and what the outcom
 A personal job-search harness for Jana Mourad: a single-page TypeScript app (Vite, no backend) that matches jobs to skills/salary/interests, tailors a resume to a job description (with PDF export), explores career paths by salary/stability/growth, and tracks applications with outcome analytics. All personal data lives in browser localStorage; the repo holds only code and decision records. Deployed to GitHub Pages via Actions.
 
 ### Current focus:
-v1 of the four modules + PDF export + Pages deploy (ADR-0001 … ADR-0006). Next: the human answers the open questions in `docs/adr/`.
+v1 shipped and live (ADR-0001 … ADR-0006 all Implemented/Accepted). Next: real use. Watch the reopen triggers in each ADR's ANS — notably ADR-0002's score-vs-interview check at ~20 tracked outcomes.
 
 ### Key decisions made:
-*(All provisional — recommendations implemented as defaults, awaiting the human's ANS.)*
+*(All accepted 2026-12-02 — the human adopted the recommendations on delegation, recorded as "Adopted, unevaluated" with reopen triggers. One deferred follow-up: QST-LLM-REWORD in ADR-0003 — it changes the privacy posture, so it must go to the human, never be decided on delegation.)*
 - Architecture: vanilla TS + Vite SPA, single versioned localStorage doc — `docs/adr/0001-*.md`
 - Job match score: adjustable weighted sum of skills/salary/interests — `docs/adr/0002-*.md`
 - Resume tailoring: deterministic local reordering + jsPDF text export — `docs/adr/0003-*.md`

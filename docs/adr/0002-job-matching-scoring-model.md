@@ -9,8 +9,8 @@ adr teaching map: the example is not the teaching — these are the up-links fro
 # Job matching scoring model
 
 - **Date**: 2026-12-02
-- **Iteration**: 1
-- **Status**: Draft
+- **Iteration**: 2
+- **Status**: Implemented
 - **Deciders**: Jana Mourad (human), Waypoint (Claude Opus 5.5)
 
 **TL;DR**: Each saved job gets a transparent 0–100 match score = weighted sum of skill coverage, salary fit, and interest overlap, with the weights user-adjustable and the per-component breakdown always shown.
@@ -44,7 +44,7 @@ adr teaching map: the example is not the teaching — these are the up-links fro
 ## Questions
 
 ### QST-MATCH-FORMULA: How should the match score combine skills, salary, and interests?
-- Status: unanswered
+- Status: answered — adopted unevaluated on delegation, 2026-12-02
 - Why asking: This formula ranks every job you save. Components: *skills* = share of the job's recognized skills you have; *salary* = how the posted range compares to your minimum and target salary; *interests* = whether your interest keywords appear in the posting.
 - Need: pick a letter (or override — any shape answers)
 
@@ -57,14 +57,14 @@ Options:
 
 **B — Adjustable weighted sum.** *Rationale*: the three inputs named in the request are commensurable as 0–1 ratios (`src/lib/matching.ts`), and the breakdown display makes any weighting auditable; adjustable weights cost one form row and let priorities change mid-search without a code change. C's hard filter was rejected because a posted range is often negotiable and hiding it loses information. *Confidence*: 0.7 — because the 50/30/20 default is a judgment call, not fitted to your outcomes. *If wrong*: once ADR-0005's tracker shows ~20+ outcomes, if score buckets do not separate interview rates at all, the components are wrong (not just the weights) — revisit with a new question; if you never touch the sliders, simplify to **A**.
 
-**ANS:** (by Jana Mourad)
-[Fill this in]   <!-- literal placeholder — parser-significant, do not paraphrase -->
+**ANS:** (by Jana Mourad, 2026-12-02)
+Adopted, unevaluated: B — Adjustable weighted sum, default 50/30/20. Delegated to the recommendation under the criteria simplicity, privacy, usability, minimal manual work. Reopen once the tracker holds ~20+ outcomes and the match-score buckets do not separate interview rates.
 
 ---
 
 ## Decision
 
-### Chosen (provisional): B — weighted sum with adjustable weights
+### Chosen: B — weighted sum with adjustable weights
 
 - `skillScore` = matched / (skills recognized in the job), where recognized = your skills ∪ a built-in tech/business skill lexicon found in the posting. If none recognized → 0.5 (neutral).
 - `salaryScore`: no salary → 0.5; max < your minimum → 0; ≥ target → 1; between → linear.
@@ -79,7 +79,8 @@ Options:
 
 - [x] `src/lib/matching.ts` + tests - Owner: Waypoint
 - [x] Jobs view showing score, breakdown, matched and missing skills - Owner: Waypoint
-- [ ] Ratify QST-MATCH-FORMULA - Owner: Jana Mourad
+- [x] Ratify QST-MATCH-FORMULA - Owner: Jana Mourad (adopted 2026-12-02)
+- [ ] At ~20 tracked outcomes, check ADR-0005's "By match score" table against this formula - Owner: Jana Mourad / any seat
 
 ---
 
@@ -90,6 +91,12 @@ Options:
 - Contributors: Waypoint (Claude Opus 5.5)
 - Changes: scoring model defined
 - Outcome: Draft
+
+### Iteration 2 (2026-12-02)
+- Trigger: Jana Mourad delegated all open questions to the recommended defaults ("prioritize simplicity, privacy, usability, and minimal manual work")
+- Contributors: Jana Mourad (decision to adopt), Waypoint (Claude Opus 5.5 — re-checked the pick, transcribed)
+- Changes: QST-MATCH-FORMULA = B, recorded as "adopted, unevaluated". Fits "minimal manual work": the defaults work untouched, sliders are optional. Added a check-in action tied to the falsifier.
+- Outcome: Draft → Implemented
 
 ---
 

@@ -9,8 +9,8 @@ adr teaching map: the example is not the teaching — these are the up-links fro
 # Architecture: TypeScript SPA with localStorage on GitHub Pages
 
 - **Date**: 2026-12-02
-- **Iteration**: 1
-- **Status**: Draft
+- **Iteration**: 2
+- **Status**: Implemented
 - **Deciders**: Jana Mourad (human), Waypoint (Claude Opus 5.5)
 
 **TL;DR**: One Vite-built vanilla-TypeScript single-page app, no backend, one versioned localStorage document as the only data store, deployed to GitHub Pages by a GitHub Actions workflow.
@@ -48,7 +48,7 @@ Four modules were requested: job matching (skills, salary, interests), resume ta
 ## Questions
 
 ### QST-UI-LAYER: Which UI layer for the SPA?
-- Status: unanswered
+- Status: answered — adopted unevaluated on delegation, 2026-12-02
 - Why asking: The app has five views (Profile, Jobs, Resume, Careers, Tracker) with forms and tables. The UI layer decides how much tooling a reader needs to understand the code, and how painful growth will be.
 - Need: pick a letter (or override — any shape answers)
 
@@ -61,13 +61,13 @@ Options:
 
 **A — Vanilla TS + Vite.** *Rationale*: the request says "simple single-page application using TypeScript" — the views are form-and-table screens with no complex shared reactive state, and all scoring logic lives in pure `src/lib/*.ts` modules that are framework-independent (and unit-tested) either way. Vite gives type-checked builds and a one-line Pages deploy without adding a runtime. *Confidence*: 0.75 — because the five views are each re-rendered wholesale from one store, which vanilla handles fine at this size; I have not measured how it feels past ~10 views. *If wrong*: if the UI grows interactive cross-view state (drag-and-drop kanban, live filters across modules) and the render helpers start reimplementing a framework, flip to **B**.
 
-**ANS:** (by Jana Mourad)
-[Fill this in]   <!-- literal placeholder — parser-significant, do not paraphrase -->
+**ANS:** (by Jana Mourad, 2026-12-02)
+Adopted, unevaluated: A — Vanilla TS + Vite. Delegated to the recommendation under the criteria simplicity, privacy, usability, minimal manual work. Reopen if the render helpers start reimplementing a framework.
 
 ---
 
 ### QST-STORAGE-SHAPE: One versioned localStorage document, or one key per collection?
-- Status: unanswered
+- Status: answered — adopted unevaluated on delegation, 2026-12-02
 - Why asking: All personal data (profile, jobs, applications, custom careers) lives in localStorage. The shape decides how backups and future schema migrations work.
 - Need: pick a letter (or override — any shape answers)
 
@@ -80,14 +80,14 @@ Options:
 
 **A — Single versioned document.** *Rationale*: data is tiny (est. <200 KB for hundreds of records), so write size is irrelevant; one document makes "Export backup / Import backup" a single `JSON.stringify` and gives one place (`src/storage.ts`) to run migrations. *Confidence*: 0.85 — because the volume estimate is generous and the human explicitly asked for local storage. *If wrong*: if a real backup approaches ~2 MB (e.g. many full job descriptions pasted), flip to **C**.
 
-**ANS:** (by Jana Mourad)
-[Fill this in]   <!-- literal placeholder — parser-significant, do not paraphrase -->
+**ANS:** (by Jana Mourad, 2026-12-02)
+Adopted, unevaluated: A — Single versioned document. Delegated to the recommendation under the criteria simplicity, privacy, usability, minimal manual work. Reopen if a backup file approaches ~2 MB.
 
 ---
 
 ## Decision
 
-### Chosen (provisional, pending the answers above): Vanilla TS + Vite, single versioned localStorage document
+### Chosen: Vanilla TS + Vite, single versioned localStorage document
 
 **Rationale**: See the recommendations above. The pure-logic / thin-UI split (`src/lib/` vs `src/ui/`) keeps the decision-bearing math testable regardless of how QST-UI-LAYER is answered.
 
@@ -103,7 +103,7 @@ Options:
 
 - [x] Scaffold Vite + TS project, `src/lib` (pure logic) and `src/ui` (views) - Owner: Waypoint
 - [x] `src/storage.ts` with versioned document + JSON export/import - Owner: Waypoint
-- [ ] Ratify QST-UI-LAYER and QST-STORAGE-SHAPE - Owner: Jana Mourad
+- [x] Ratify QST-UI-LAYER and QST-STORAGE-SHAPE - Owner: Jana Mourad (adopted 2026-12-02)
 
 ---
 
@@ -114,6 +114,12 @@ Options:
 - Contributors: Waypoint (Claude Opus 5.5)
 - Changes: architecture recorded; two questions opened with recommendations implemented as provisional defaults
 - Outcome: Draft
+
+### Iteration 2 (2026-12-02)
+- Trigger: Jana Mourad delegated all open questions to the recommended defaults in the Claude Code session ("prioritize simplicity, privacy, usability, and minimal manual work; only ask if a decision has significant privacy, cost, or functionality consequences")
+- Contributors: Jana Mourad (decision to adopt), Waypoint (Claude Opus 5.5 — re-checked each pick against the four criteria, transcribed the answers)
+- Changes: QST-UI-LAYER = A and QST-STORAGE-SHAPE = A, recorded as "adopted, unevaluated" (not "agreed") so a later reader knows the picks were delegated, not weighed; "provisional" labels removed. Neither pick needed escalation: both keep all data local and cost nothing.
+- Outcome: Draft → Implemented
 
 ---
 
