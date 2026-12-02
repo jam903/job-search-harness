@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Personal job-search harness: job matching, resume tailoring, career exploration, application tracking." />
+    <title>Job Search Harness</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Job Search Harness</h1>
+      <nav id="tabs" aria-label="Sections"></nav>
+      <div class="topbar-actions">
+        <button id="export-backup" type="button" class="secondary">Export backup</button>
+        <label class="button secondary" for="import-backup">Import backup</label>
+        <input id="import-backup" type="file" accept="application/json" hidden />
+      </div>
+    </header>
+    <main id="app"></main>
+    <footer class="footer">
+      Your data never leaves this browser (localStorage). Export a backup regularly.
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
