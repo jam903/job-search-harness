@@ -252,7 +252,13 @@ A personal job-search harness for Jana Mourad: a single-page TypeScript app (Vit
 v1 of the four modules + PDF export + Pages deploy (ADR-0001 … ADR-0006). Next: the human answers the open questions in `docs/adr/`.
 
 ### Key decisions made:
-*(List ADRs here as they land, e.g. `- Auth approach — see docs/adr/0001-*.md`. Empty at birth is healthy.)*
+*(All provisional — recommendations implemented as defaults, awaiting the human's ANS.)*
+- Architecture: vanilla TS + Vite SPA, single versioned localStorage doc — `docs/adr/0001-*.md`
+- Job match score: adjustable weighted sum of skills/salary/interests — `docs/adr/0002-*.md`
+- Resume tailoring: deterministic local reordering + jsPDF text export — `docs/adr/0003-*.md`
+- Careers: bundled approximate BLS seed data, user-editable, weighted rank — `docs/adr/0004-*.md`
+- Tracker: status pipeline w/ history; funnel + source/score breakdowns — `docs/adr/0005-*.md`
+- Deploy: Actions → Pages; public site, no personal data in repo — `docs/adr/0006-*.md`
 
 ### Open questions:
 ```bash
