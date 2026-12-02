@@ -1,7 +1,6 @@
 # Crew Onboarding — read this first if you've been recruited
 
-Welcome to **⟦PROJECT-NAME⟧** — ⟦PROJECT-ONE-LINER⟧ <!-- one line: what this
-project is and who the human collaborator(s) are -->.
+Welcome to **job-search-harness** — a localStorage-only TypeScript SPA that helps Jana Mourad (the human collaborator) match, tailor, explore, and track a job search.
 
 This document captures **80% of what every seat needs to know** so per-recruit
 briefs can be short deltas (name, color, mission). Fill the bracketed
@@ -60,8 +59,7 @@ the tmux hive.
 
 ## 1. What this project is
 
-⟦PROJECT-GOAL⟧ <!-- 1-3 sentences: the goal, the repo's role (product repo?
-coordination layer?), where implementation happens; same token as CLAUDE.md's -->
+A personal job-search harness for Jana Mourad: a single-page TypeScript app (Vite, no backend) that matches jobs to skills/salary/interests, tailors a resume to a job description (with PDF export), explores career paths by salary/stability/growth, and tracks applications with outcome analytics. All personal data lives in browser localStorage; the repo holds only code and decision records. Deployed to GitHub Pages via Actions.
 
 **Read first**, in order:
 1. `CLAUDE.md` — directives, project context, workflow
