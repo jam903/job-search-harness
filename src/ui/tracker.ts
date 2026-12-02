@@ -162,8 +162,15 @@ export function renderTracker(root: HTMLElement, ctx: Ctx): void {
         const app = s.applications.find((x) => x.id === id);
         if (!app) return;
         if (t.dataset.f === 'status') {
-          app.status = t.value as Status;
-          app.history.push({ status: app.status, date: today() });
+          const next = t.value as Status;
+          // Moving past "applied" without ever recording it (e.g. saved → interview) would leave
+          // no applied date, so days-to-response could never be computed. Record it implicitly,
+          // matching what the Add-application form already does.
+          const wasApplied = app.history.some((h) => h.status === 'applied');
+          if (!wasApplied && next !== 'saved' && next !== 'applied' && next !== 'withdrawn')
+            app.history.push({ status: 'applied', date: today() });
+          app.status = next;
+          app.history.push({ status: next, date: today() });
         } else if (t.dataset.f === 'source') app.source = t.value.trim();
         else if (t.dataset.f === 'notes') app.notes = t.value;
       },

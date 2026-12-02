@@ -59,6 +59,16 @@ small, .small { font-size: 0.85em; }
 .tab { background: transparent; color: var(--muted); border: 1px solid transparent; }
 .tab.active { color: var(--text); border-color: var(--border); background: var(--bg); }
 .topbar-actions { display: flex; gap: 0.5rem; }
+/* Phone width: title + backup buttons on row 1, tabs as one swipeable row below
+   (they previously stacked vertically in a narrow column beside the title). */
+@media (max-width: 760px) {
+  .topbar { gap: 0.5rem; padding: 0.6rem 0.75rem; }
+  .topbar h1 { flex: 1; }
+  #tabs { order: 3; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -0.25rem; }
+  #tabs::-webkit-scrollbar { display: none; }
+  .tab { white-space: nowrap; padding: 0.35rem 0.7rem; }
+  .topbar-actions button, .topbar-actions .button { padding: 0.3rem 0.6rem; font-size: 0.85rem; }
+}
 
 main { max-width: 1000px; margin: 0 auto; padding: 1rem; }
 .footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem 1rem 2rem; }
@@ -100,7 +110,10 @@ button.secondary, .button.secondary { background: transparent; color: var(--text
 button.danger { background: transparent; color: var(--low); border-color: var(--border); }
 button.small { padding: 0.2rem 0.55rem; font-size: 0.85rem; }
 button:disabled { opacity: 0.55; cursor: default; }
-.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+/* In a form grid, sit the buttons on the baseline of neighbouring inputs instead of
+   stretching to the label+input cell height (the "Tailor" button was ~1.5x too tall). */
+.grid > .actions, .grid3 > .actions { align-self: end; }
 .row-between { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .row-actions { white-space: nowrap; display: flex; gap: 0.25rem; }
 

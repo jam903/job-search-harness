@@ -61,6 +61,9 @@ function render(): void {
   nav.innerHTML = TABS.map(
     ([id, label]) => `<button type="button" data-tab="${id}" class="tab${id === current ? ' active' : ''}" aria-current="${id === current ? 'page' : 'false'}">${label}</button>`,
   ).join('');
+  // On phones the tab row scrolls horizontally; keep the active tab visible.
+  // (Optional-call: jsdom has no scrollIntoView.)
+  nav.querySelector<HTMLElement>('.active')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
   // Fresh container per render: views attach listeners to their root, and reusing
   // #app would stack duplicate handlers (one click → N actions).
   const view = document.createElement('div');
@@ -102,5 +105,15 @@ document.getElementById('import-backup')!.addEventListener('change', async (e) =
 
 const fromHash = location.hash.slice(1) as Tab;
 if (fromHash in VIEWS) current = fromHash;
-else if (!state.profile.name && !state.profile.skills.length) current = 'profile';
 render();
+
+// Follow hash-only navigation (back/forward, edited URL, in-page #links). Without this,
+// changing #careers → #tracker in the address bar did nothing (found by browser E2E).
+window.addEventListener('hashchange', () => {
+  const t = location.hash.slice(1) as Tab;
+  if (t in VIEWS && t !== current) {
+    current = t;
+    params = {};
+    render();
+  }
+});

@@ -75,7 +75,7 @@ describe('app smoke test', () => {
     setInput('tr[data-id] [data-f=status]', 'interview');
     const app = stored().applications[0];
     expect(app.status).toBe('interview');
-    expect(app.history.map((h: { status: string }) => h.status)).toEqual(['saved', 'interview']);
+    expect(app.history.map((h: { status: string }) => h.status)).toEqual(['saved', 'applied', 'interview']);
     expect(document.querySelector('.stats')!.textContent).toContain('100%');
   });
 
@@ -86,5 +86,25 @@ describe('app smoke test', () => {
     setInput('#cw [name=stability]', '0');
     setInput('#cw [name=growth]', '0');
     expect(first()).toContain('Computer & Information Systems Manager');
+  });
+});
+
+describe('Regression tests', () => {
+  it('follows hash-only navigation such as back/forward or an edited URL (fixes deep-link bug)', () => {
+    // Bug: the hash was read once at startup; navigating from .../#jobs to .../#tracker
+    // in the same tab left the old view on screen. Found by the Chrome E2E script
+    // (scripts/ephemeral/2026-12-02-browser-e2e.mjs), fixed with a hashchange listener in main.ts.
+    location.hash = '#tracker';
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expect(document.querySelector('[data-tab=tracker]')!.classList.contains('active')).toBe(true);
+    expect(document.querySelector('#app-form')).not.toBeNull();
+  });
+
+  it('jumping a tracked job from "saved" straight to "interview" still yields a days-to-response figure', () => {
+    // Bug: the table status change skipped the implicit "applied" step, so the history had no
+    // applied date and "median days to response" showed "—" (seen in the E2E tracker screenshot).
+    const median = () =>
+      [...document.querySelectorAll('.stat')].find((s) => s.textContent!.includes('median days'))!.querySelector('span')!.textContent;
+    expect(median()).toBe('0'); // same-day applied → interview from the earlier step
   });
 });
